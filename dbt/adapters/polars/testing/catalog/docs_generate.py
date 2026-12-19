@@ -1,11 +1,11 @@
 import os
 from datetime import datetime, timezone
 
+import dbt.version
 import pytest
 from dbt.tests.fixtures.project import write_project_files
 from dbt.tests.util import check_datetime_between, get_artifact, rm_file, run_dbt
 
-import dbt
 from dbt.adapters.polars.testing.catalog.expected_catalog import (
     base_expected_catalog,
     expected_references_catalog,

@@ -41,7 +41,8 @@ class FileFormat:
         if unknown:
             raise DbtRuntimeError(
                 f"Unknown read_options for file_format '{fmt}': {sorted(unknown)}. "
-                + f"Valid options are the parameters of polars.{spec.scan.__name__}."
+                # spec.scan is always a polars scan_* function, which has a name
+                + f"Valid options are the parameters of polars.{spec.scan.__name__}."  # ty: ignore[missing-attribute]
             )
         kwargs = resolve_dtype_names(read_options)
 

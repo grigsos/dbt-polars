@@ -66,7 +66,8 @@ class SnowflakeCatalog(IcebergCatalog):
     so no Snowflake warehouse is needed.
     """
 
-    config: SnowflakeCatalogConfig  # type: ignore[assignment]
+    # Narrowed: __init__ only accepts a SnowflakeCatalogConfig
+    config: SnowflakeCatalogConfig  # ty: ignore[incompatible-attribute-override]
     min_commit_interval = 2
 
     def __init__(self, config: SnowflakeCatalogConfig, project_root: str) -> None:

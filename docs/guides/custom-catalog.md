@@ -445,7 +445,7 @@ Every write of a `StorageCatalog` runs inside `write_operation`, which does noth
     @contextmanager
     def write_operation(
         self, relation: PolarsRelation, operation: WriteOperation
-    ) -> Iterator[None]:
+    ) -> Generator[None, None, None]:
         if operation == WriteOperation.OVERWRITE:
             self.check_allowed(relation)
         yield

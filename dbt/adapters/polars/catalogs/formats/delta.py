@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import cast
+from typing import Any, cast
 
 from deltalake import DeltaTable
 
@@ -31,7 +31,8 @@ class DeltaFormat:
                 ignore={"mode", "target", "storage_options"},
                 merge={"delta_write_options": adapter_delta_opts},
             )
-            data.sink_delta(path, mode=mode, storage_options=storage_options, **kwargs)  # type: ignore[call-overload]
+            # mode is a validated str, not the Literal the overloads want
+            data.sink_delta(path, mode=mode, storage_options=storage_options, **kwargs)  # ty: ignore[no-matching-overload]
         else:
             df = data.collect() if isinstance(data, pl.LazyFrame) else data
             kwargs = get_write_options(
@@ -40,7 +41,8 @@ class DeltaFormat:
                 ignore={"mode", "target", "storage_options"},
                 merge={"delta_write_options": adapter_delta_opts},
             )
-            df.write_delta(path, mode=mode, storage_options=storage_options, **kwargs)  # type: ignore[call-overload]
+            # mode is a validated str, not the Literal the overloads want
+            df.write_delta(path, mode=mode, storage_options=storage_options, **kwargs)  # ty: ignore[no-matching-overload]
 
     @staticmethod
     def write(
@@ -199,7 +201,7 @@ class DeltaFormat:
         model_config: dict | None = None,
     ) -> None:
         dt = DeltaTable(str(path), storage_options=storage_options)
-        merge_options = {
+        merge_options: dict[str, Any] = {
             "source_alias": "DBT_INTERNAL_SOURCE",
             "target_alias": "DBT_INTERNAL_DEST",
             "merge_schema": allow_schema_evolution,

@@ -543,7 +543,7 @@ class PolarsAdapter(BaseAdapter):
         for database, schema in used_schemas:
             try:
                 storage_catalog = self.get_storage_catalog(database)
-                schema_relation = self.Relation.create(
+                schema_relation = PolarsRelation.create(
                     database=database, schema=schema, catalog=database
                 )
                 for _relation in storage_catalog.list_relations_without_caching(
@@ -608,7 +608,8 @@ class PolarsAdapter(BaseAdapter):
     def convert_number_type(cls, agate_table: agate.Table, col_idx: int) -> str:
         import agate
 
-        decimals = agate_table.aggregate(agate.MaxPrecision(col_idx))
+        # agate attaches Table.aggregate at import time, invisible to ty
+        decimals = agate_table.aggregate(agate.MaxPrecision(col_idx))  # ty: ignore[missing-attribute]
         return "Float64" if decimals else "Int64"
 
     @classmethod

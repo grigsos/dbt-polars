@@ -39,7 +39,8 @@ try:
             pass
         return file_types
 
-    _read_files.get_file_types_for_project = _get_file_types_for_project_with_py_tests
+    # Monkeypatch: ty types a module's function as that exact function
+    _read_files.get_file_types_for_project = _get_file_types_for_project_with_py_tests  # ty: ignore[invalid-assignment]
 
     _original_singular_test_render_update = SingularTestParser.render_update
 
@@ -72,7 +73,7 @@ try:
             self, node, config, validate_config_call_dict
         )
 
-    SingularTestParser.render_update = _singular_test_render_update  # type: ignore[method-assign]
+    SingularTestParser.render_update = _singular_test_render_update
 
     original_singular_test_parse_file = SingularTestParser.parse_file
 
@@ -83,7 +84,7 @@ try:
             return
         return original_singular_test_parse_file(self, file_block)
 
-    SingularTestParser.parse_file = parse_file_skipping_package_python_tests  # type: ignore[method-assign]
+    SingularTestParser.parse_file = parse_file_skipping_package_python_tests
 except (ImportError, AttributeError):
     from dbt.adapters.events.logging import AdapterLogger
 
@@ -128,9 +129,7 @@ try:
             tested_node.raw_code + "\n\n{{ polars_unit_test_python_postfix(model) }}"
         )
 
-    UnitTestManifestLoader.parse_unit_test_case = (  # type: ignore[method-assign]
-        parse_unit_test_case_for_python_models
-    )
+    UnitTestManifestLoader.parse_unit_test_case = parse_unit_test_case_for_python_models
 except (ImportError, AttributeError):
     from dbt.adapters.events.logging import AdapterLogger
 
@@ -166,7 +165,7 @@ try:
         finally:
             model_node.language = ModelLanguage.python
 
-    ModelPatchParser._validate_constraint_prerequisites = (  # type: ignore[method-assign]
+    ModelPatchParser._validate_constraint_prerequisites = (
         validate_constraint_prerequisites_for_python_models
     )
 except (ImportError, AttributeError):
@@ -177,7 +176,8 @@ except (ImportError, AttributeError):
     )
 
 Plugin = AdapterPlugin(
-    adapter=PolarsAdapter,  # type: ignore[arg-type]
+    # dbt's AdapterProtocol does not match the concrete BaseAdapter API
+    adapter=PolarsAdapter,  # ty: ignore[invalid-argument-type]
     credentials=PolarsCredentials,
     include_path=PACKAGE_PATH,
 )

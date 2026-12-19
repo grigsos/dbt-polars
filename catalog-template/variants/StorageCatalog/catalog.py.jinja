@@ -1,4 +1,4 @@
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from dataclasses import dataclass
 
@@ -83,7 +83,7 @@ class {{ class_prefix }}Catalog(StorageCatalog):
     @contextmanager
     def write_operation(
         self, relation: PolarsRelation, operation: WriteOperation
-    ) -> Iterator[None]:
+    ) -> Generator[None, None, None]:
         """
         Optional. Wraps every write: code before `yield` runs before the write,
         code after it only once the write succeeded.
