@@ -121,7 +121,7 @@ jobs:
         run: |
           uv run --no-sync ruff check .
           uv run --no-sync ruff format --check .
-          uv run --no-sync mypy
+          uv run --no-sync ty check
 
       # Fails when a stub for an abstract method is missing
       - name: Load the generated catalog
@@ -165,7 +165,7 @@ jobs:
       - name: ruff format
         run: uv run --exclude-newer false ruff format --check .
 
-  mypy:
+  ty:
     name: "Type Check"
     runs-on: ubuntu-latest
 
@@ -180,5 +180,5 @@ jobs:
       - name: Install dependencies
         run: uv sync --exclude-newer false
 
-      - name: mypy
-        run: uv run --exclude-newer false mypy
+      - name: ty
+        run: uv run --exclude-newer false ty check

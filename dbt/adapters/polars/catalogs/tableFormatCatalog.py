@@ -85,7 +85,8 @@ class TableFormatCatalog(BaseCatalog):
 
     def forget_iceberg_table(self, relation: PolarsRelation) -> None:
         if self.loaded_iceberg_catalog is not None and relation.identifier:
-            self.loaded_iceberg_catalog._invalidate_table_cache(  # type: ignore[attr-defined]
+            # Always an IcebergCatalog, typed BaseCatalog so pyiceberg loads lazily
+            self.loaded_iceberg_catalog._invalidate_table_cache(  # ty: ignore[missing-attribute]
                 (relation.schema, relation.identifier)
             )
 

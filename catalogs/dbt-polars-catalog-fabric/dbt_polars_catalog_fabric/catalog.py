@@ -52,7 +52,8 @@ class FabricCatalog(TableFormatCatalog):
     def drop_schema(self, relation: PolarsRelation) -> None:
         self.onelake.drop_schema(relation)
         if self.loaded_iceberg_catalog is not None:
-            self.loaded_iceberg_catalog._table_cache.clear()  # type: ignore[attr-defined]
+            # Always an IcebergCatalog, typed BaseCatalog so pyiceberg loads lazily
+            self.loaded_iceberg_catalog._table_cache.clear()  # ty: ignore[missing-attribute]
 
     def list_schemas(self) -> list[str]:
         return self.onelake.list_schemas()

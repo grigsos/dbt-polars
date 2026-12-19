@@ -1,8 +1,8 @@
 import functools
 import threading
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Generator
 from contextlib import contextmanager
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 Function = TypeVar("Function", bound=Callable[..., Any])
 
@@ -30,7 +30,7 @@ class ComputeSlots:
         return getattr(self.state, "holding", False)
 
     @contextmanager
-    def hold(self) -> Iterator[None]:
+    def hold(self) -> Generator[None, None, None]:
         if self.semaphore is None or self.is_running_model():
             yield
             return
@@ -46,7 +46,7 @@ class ComputeSlots:
             self.state.holding = False
 
     @contextmanager
-    def releasable(self, enabled: bool) -> Iterator[None]:
+    def releasable(self, enabled: bool) -> Generator[None, None, None]:
         """Allow `release` within the block, when the model holds no collected data."""
         previous = getattr(self.state, "releasable", False)
         self.state.releasable = enabled
@@ -83,7 +83,7 @@ def holds_compute_slot(function: Function) -> Function:
         with compute_slots.hold():
             return function(*args, **kwargs)
 
-    return wrapper  # type: ignore[return-value]
+    return cast(Function, wrapper)
 
 
 def releases_compute_slot(function: Function) -> Function:
@@ -92,4 +92,4 @@ def releases_compute_slot(function: Function) -> Function:
         compute_slots.release()
         return function(*args, **kwargs)
 
-    return wrapper  # type: ignore[return-value]
+    return cast(Function, wrapper)

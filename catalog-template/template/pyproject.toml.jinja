@@ -31,8 +31,7 @@ dev = [
     "pytest>=8",
     "pytest-xdist>=3",
     "ruff>=0.15",
-    # mypy>=1.20 requires pathspec>=1.0.0, but dbt-core 1.11.x caps pathspec<0.13
-    "mypy==1.19.1",
+    "ty>=1.4",
 ]
 
 [build-system]
@@ -57,6 +56,9 @@ select = ["E", "F", "W", "I", "UP", "TID251"]
 "dbt.adapters.polars.relation".msg = "Use dbt.adapters.polars.catalogs"
 "dbt.adapters.polars.utils".msg = "Use dbt.adapters.polars.catalogs"
 
-[tool.mypy]
-ignore_missing_imports = true
-files = ["{{ package_name }}"]
+[tool.ty.src]
+include = ["{{ package_name }}"]
+
+[tool.ty.rules]
+# Many dependencies ship without type information
+import-not-found = "ignore"

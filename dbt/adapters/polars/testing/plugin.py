@@ -20,8 +20,9 @@ from dbt.adapters.polars.testing.utils import (
     resolve_relation,
 )
 
-dbt.tests.util.check_relations_equal = polars_check_relations_equal
-dbt.tests.util.relation_from_name = resolve_relation
+# Monkeypatches: ty types a module's function as that exact function
+dbt.tests.util.check_relations_equal = polars_check_relations_equal  # ty: ignore[invalid-assignment]
+dbt.tests.util.relation_from_name = resolve_relation  # ty: ignore[invalid-assignment]
 
 pytest_plugins = ["dbt.tests.fixtures.project"]
 

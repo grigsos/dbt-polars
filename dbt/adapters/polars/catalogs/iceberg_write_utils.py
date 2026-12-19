@@ -147,12 +147,12 @@ def key_prune_filter(keys: list[str], key_rows: pl.DataFrame):
         values = column.unique()
         if len(values) <= IN_PREDICATE_LIMIT:
             # filter exact values
-            filters.append(In(key, values.to_list()))  # type: ignore[misc,call-arg,arg-type]
+            filters.append(In(key, values.to_list()))
         elif isinstance(column.dtype, RANGE_PRUNABLE_DTYPES):
             # filter range
             filters += [
-                GreaterThanOrEqual(key, values.min()),  # type: ignore[arg-type]
-                LessThanOrEqual(key, values.max()),  # type: ignore[arg-type]
+                GreaterThanOrEqual(key, values.min()),
+                LessThanOrEqual(key, values.max()),
             ]
     if not filters:
         return AlwaysTrue()

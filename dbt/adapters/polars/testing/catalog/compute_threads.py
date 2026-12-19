@@ -131,7 +131,8 @@ class BaseComputeThreads(PolarsTestMixin):
         def configure_counting(slots: ComputeSlots, limit: int | None) -> None:
             configure(slots, limit)
             if limit:
-                slots.semaphore = CountingSemaphore(limit, usage)  # type: ignore[assignment]
+                # A duck-typed stand-in for threading.Semaphore
+                slots.semaphore = CountingSemaphore(limit, usage)  # ty: ignore[invalid-assignment]
 
         def recorded(method):
             def wrapper(*args, **kwargs):

@@ -74,7 +74,7 @@ class LocalCatalog(StorageCatalog):
             return str(self.absolute_root / location)
         return str(self._get_path(relation))
 
-    def get_storage_options(self, _uri: str, read_only: bool = False) -> None:
+    def get_storage_options(self, uri: str, read_only: bool = False) -> None:
         return None
 
     def create_schema(self, relation: PolarsRelation) -> None:

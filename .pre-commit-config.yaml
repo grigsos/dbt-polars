@@ -22,9 +22,9 @@ repos:
     language: system
     pass_filenames: false
     always_run: true
-  - id: mypy
-    name: mypy
-    entry: .venv/bin/mypy
+  - id: ty
+    name: ty
+    entry: .venv/bin/ty check
     language: system
     pass_filenames: false
-    files: ^dbt-polars/dbt/
+    files: ^(dbt|catalogs)/

@@ -1,3 +1,5 @@
+from typing import Any
+
 from dbt.adapters.polars.catalogs import SUPPORTED_TABLE_FORMATS, CatalogConfig
 from dbt_common.exceptions import DbtRuntimeError
 
@@ -37,7 +39,7 @@ class DatabricksCatalogConfig(CatalogConfig):
         persist_docs_http_path: str | None = None,
         default_table_format: str | None = None,
         table_format: str | None = None,
-        **kwargs: object,
+        **kwargs: Any,
     ) -> None:
         if default_table_format and table_format:
             raise DbtRuntimeError(
@@ -57,7 +59,7 @@ class DatabricksCatalogConfig(CatalogConfig):
         self.catalog_name = catalog_name
         self.persist_docs_http_path = persist_docs_http_path
         self.default_table_format = default_table_format
-        self.sdk_kwargs: dict[str, object] = {
+        self.sdk_kwargs: dict[str, Any] = {
             **({"host": host} if host else {}),
             **kwargs,
         }
